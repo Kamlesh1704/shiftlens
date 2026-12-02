@@ -19,8 +19,8 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 0, Foundations
-**Last finished step:** 0.9 (core and cli skeletons)
-**Next step:** 0.10 (CI workflow), and in parallel the kickoff tasks K.1–K.6 🧑
+**Last finished step:** 0.10 (CI workflow, first run green)
+**Next step:** 0.11 (branch protection on `main`), and in parallel the kickoff tasks K.1–K.6 🧑
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -93,7 +93,7 @@ Goal: a clean repo where every change is checked automatically, set up the same 
   - `@shiftlens/source` custom condition in `tsconfig.base.json` and core's `exports`, so the CLI typechecks against core's source without building it first
   - Not here (D18): `packages/action` waits for its shape decision (5.1); Vitest arrives with the first real tests (2.5)
   - **Done when:** `pnpm typecheck` and `pnpm build` pass; the CLI typechecks with core unbuilt; a deep import (`@shiftlens/core/src/...`) fails
-- [ ] 0.10 CI workflow `.github/workflows/ci.yml` (branch `chore/repo-ci`): on `pull_request` and push to `main`; jobs lint, format check, typecheck, test, build; `pnpm install --frozen-lockfile`; actions pinned to full commit SHAs; `permissions: contents: read`; concurrency group that cancels older runs of the same PR. **Done when:** the first PR shows a green `check` run
+- [x] 0.10 CI workflow `.github/workflows/ci.yml` (branch `chore/repo-ci`), job `check`: on `pull_request` and push to `main`; install with frozen lockfile, then lint, format check, typecheck, test, build; Node from `.nvmrc`, pnpm from `packageManager`; actions pinned to full commit SHAs (checkout v7.0.1, pnpm/action-setup v6.1.1, setup-node v7.2.0); `permissions: contents: read`; checkout with `persist-credentials: false`; older runs of the same branch cancelled. Breakmap's `HUSKY: 0` dropped (no Husky). **Done when:** the first PR shows a green `check` run (PR #5: passed in 17 s on Node 24.22.3)
 - [ ] 0.11 🧑 Branch protection on `main` (needs 0.5): PR required, `check` job required, no force push, no deletion. Free accounts get this on public repos only. **Done when:** a direct `git push origin main` is rejected
 - [ ] 0.12 Record D3 (Node 24 everywhere) in the Notion PRD compatibility row, and fix the two Notion mismatches noted in Decisions (D14). **Done when:** Notion and `package.json` agree
 - [ ] **Phase 0 done when:** CI is green on `main`, protection is on, and `pnpm install && pnpm build && pnpm test` works from a fresh clone
@@ -403,6 +403,7 @@ One line per session, newest first: what was done, where it stopped, what's next
 
 | Date       | Done                                                                                                                 | Next                    |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 2026-12-02 | PR #4 merged; 0.10 CI workflow, first `check` run green in 17 s                                                      | 0.11 branch protection  |
 | 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                           | 0.10 CI workflow        |
 | 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                              | 0.9 package skeletons   |
 | 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17) | 0.8 git hooks           |
