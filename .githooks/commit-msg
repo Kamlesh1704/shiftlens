@@ -1,0 +1,4 @@
+#!/bin/sh
+# Git runs this with the path of the commit message file. Enabled by `pnpm install`
+# (the root `prepare` script sets core.hooksPath to .githooks).
+exec node "$(dirname "$0")/check-commit-msg.mjs" "$1"
