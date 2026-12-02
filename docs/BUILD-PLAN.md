@@ -19,8 +19,8 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 0, Foundations
-**Last finished step:** 0.8 (commit-message hook)
-**Next step:** 0.9 (package skeletons), and in parallel the kickoff tasks K.1–K.6 🧑
+**Last finished step:** 0.9 (core and cli skeletons)
+**Next step:** 0.10 (CI workflow), and in parallel the kickoff tasks K.1–K.6 🧑
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -87,13 +87,12 @@ Goal: a clean repo where every change is checked automatically, set up the same 
   - TypeScript 6.0.3 (pinned, D2), typescript-eslint 8.74.0, ESLint 10.16.0, Prettier 3.10.1. Vitest 5.1.2 comes with the packages in 0.9
   - **Done when:** `pnpm install` works with a committed `pnpm-lock.yaml`, and `pnpm lint`, `pnpm format:check`, `pnpm typecheck` pass on the empty repo
 - [x] 0.8 Commit-message hook only, no dependencies (branch `chore/repo-hooks`, D17): the rule is a pure function in `.githooks/commit-message.mjs` (types `feat fix docs test refactor chore build ci perf revert style`, scopes `core`, `cli`, `action`, `demo`, `repo`, `deps` or none, lowercase subject, no trailing full stop, first line ≤ 72 chars, blank line before the body; merge, revert, fixup and squash messages allowed). `.githooks/commit-msg` is a shell wrapper that runs it. Enabled by a root `prepare` script (`git config core.hooksPath .githooks`), which pnpm runs on a real install such as a fresh clone. Tested with Node's built-in runner (`pnpm test:hooks`, part of `pnpm test`). No pre-commit or pre-push hooks: CI is the gate. **Done when:** `update stuff` is rejected with a message showing the expected format, and `chore(repo): add hooks` passes
-- [ ] 0.9 Package skeletons (branch `chore/repo-packages`), each mirroring Breakmap's package layout (`package.json` with `exports`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts`, `src/index.ts`, one placeholder test):
-  - `packages/core` → `@shiftlens/core`
-  - `packages/cli` → `shiftlens` (depends on core via `workspace:*`, `bin: shiftlens`)
-  - `packages/action` → `@shiftlens/action` (private for now)
-  - Add the `@shiftlens/source` custom condition to `tsconfig.base.json` and core's `exports`, so the CLI and Action typecheck and test against core's source without building it first
-  - 📦 Vitest 5.1.2 in each package
-  - **Done when:** `pnpm build` and `pnpm test` pass across all three, and the CLI package imports core through its public entry only
+- [x] 0.9 Package skeletons for `core` and `cli` only (branch `chore/repo-packages`, D18). Each has `package.json` (private, MIT, `exports`), `tsconfig.json` (typecheck) and `tsconfig.build.json` (build, `customConditions: []` so it uses core's built types):
+  - `packages/core` → `@shiftlens/core`, exporting a placeholder `PACKAGE_NAME` until step 2.1
+  - `packages/cli` → `shiftlens` (depends on core via `workspace:*`, `bin: shiftlens`); prints "no commands yet" and exits 2 until step 3.17
+  - `@shiftlens/source` custom condition in `tsconfig.base.json` and core's `exports`, so the CLI typechecks against core's source without building it first
+  - Not here (D18): `packages/action` waits for its shape decision (5.1); Vitest arrives with the first real tests (2.5)
+  - **Done when:** `pnpm typecheck` and `pnpm build` pass; the CLI typechecks with core unbuilt; a deep import (`@shiftlens/core/src/...`) fails
 - [ ] 0.10 CI workflow `.github/workflows/ci.yml` (branch `chore/repo-ci`): on `pull_request` and push to `main`; jobs lint, format check, typecheck, test, build; `pnpm install --frozen-lockfile`; actions pinned to full commit SHAs; `permissions: contents: read`; concurrency group that cancels older runs of the same PR. **Done when:** the first PR shows a green `check` run
 - [ ] 0.11 🧑 Branch protection on `main` (needs 0.5): PR required, `check` job required, no force push, no deletion. Free accounts get this on public repos only. **Done when:** a direct `git push origin main` is rejected
 - [ ] 0.12 Record D3 (Node 24 everywhere) in the Notion PRD compatibility row, and fix the two Notion mismatches noted in Decisions (D14). **Done when:** Notion and `package.json` agree
@@ -166,7 +165,7 @@ Goal: agree the data shapes once, so every later piece fits together (TDD 5, TDD
 - [ ] 2.2 Error classes: base `ShiftLensError` (stable `code`, safe `message`, optional `cause`), then `ConfigError`, `CaptureError`, `CompareError`, `BaselineError`. A type guard `isShiftLensError()`
 - [ ] 2.3 Exit codes as constants: `0` no unapproved changes, `1` unapproved changes with `failOnChange`, `2` tool error (FR-16). One function maps a `RunResult` + config to an exit code; a tool error can **never** map to 0 (PRD reliability NFR)
 - [ ] 2.4 A JSON Schema (or a documented type) for `RunResult` v1 in `docs/run-result.schema.json`, used later by the JSON reporter tests (FR-12)
-- [ ] 2.5 Tests: exit-code mapping for every status combination; error classes keep `code` and `cause`; no message includes an absolute path
+- [ ] 2.5 📦 Add Vitest 5.1.2 to `core` (with `vitest.config.ts`; the first package with real tests, D18). Tests: exit-code mapping for every status combination; error classes keep `code` and `cause`; no message includes an absolute path
 - [ ] **Phase 2 done when:** types and errors are exported from `@shiftlens/core`'s public entry, tests pass, and the shapes are reviewed by Kamlesh
 
 ---
@@ -270,7 +269,7 @@ Goal: the result appears on every pull request as one comment that updates, and 
 
 - [ ] 5.1 Decide the Action shape (D13). Options: (a) a **composite action** that runs the CLI in the pinned container, uploads with `actions/upload-artifact` (pinned SHA) and calls a small Node script for the comment; (b) a JavaScript action using `@actions/core`, `@actions/github`, `@actions/artifact`. Recommendation: (a), fewer dependencies and easier to explain. Record as a new ADR
 - [ ] 5.2 📦 Whatever 5.1 needs (e.g. `@octokit/rest` or `@actions/github` for the comment), exact versions
-- [ ] 5.3 `packages/action/action.yml` with inputs: `config` (path), `fail-on-change`, `app-start-command`, `app-url`, `working-directory`. Inputs treated as untrusted
+- [ ] 5.3 Create `packages/action` in the shape 5.1 chose (deferred from 0.9, D18), with `action.yml` with inputs: `config` (path), `fail-on-change`, `app-start-command`, `app-url`, `working-directory`. Inputs treated as untrusted
 - [ ] 5.4 Comment upsert: list the PR's comments, find the one starting with `<!-- shiftlens -->` written by the bot, update it, else create one. Never duplicate on a second push (US-08)
 - [ ] 5.5 Workflow `.github/workflows/visual.yml` for this repo's demo app: trigger `pull_request` (same-repo PRs; **no** `pull_request_target`); job runs in the pinned Playwright container; checkout → install with frozen lockfile → build and start the demo app → wait for the URL (small retry loop, no dependency) → `shiftlens compare --json` → upload `report/` as an artifact → upsert the comment with a link to the artifact
 - [ ] 5.6 Security (TDD 4.8, risk R12): `permissions: contents: read, pull-requests: write` only; every third-party action pinned to a full SHA; PR titles, branch names and other event data passed through `env:` and quoted, never `${{ }}` inside `run:`; fork PRs skip the comment step with a clear log line instead of failing
@@ -373,6 +372,7 @@ If a checkpoint slips by more than 2 weeks, cut from the top of this list first:
 | D15     | How planted regressions are switched on (build-time env variable proposed)                                                                                                                                                                 | Open, step 6.1                                         |
 | D16     | Copy from Breakmap only what ShiftLens needs. Dropped: `.npmrc` (duplicate of `saveExact`), `.editorconfig` (Prettier owns formatting), the `@shiftlens/source` condition until 0.9 needs it, the `security-audit` and `test-steps` skills | Decided (2026-12-02)                                   |
 | D17     | Git hooks: one dependency-free commit-msg check; no Husky, lint-staged, commitlint, pre-commit or pre-push (CI is the gate)                                                                                                                | Decided (2026-12-02)                                   |
+| D18     | Step 0.9 creates only `core` and `cli` (their link is worth proving early). `packages/action` waits for its shape (5.1, D13); Vitest waits for the first real tests (2.5)                                                                  | Decided (2026-12-02)                                   |
 | ADR-002 | pixelmatch + pngjs for the diff                                                                                                                                                                                                            | Proposed, benchmark in 1.13                            |
 | ADR-005 | Baselines committed to git under `.shiftlens/baselines`                                                                                                                                                                                    | Proposed, decide in 1.15                               |
 | ADR-007 | JSON config; validation library (zod vs hand-written)                                                                                                                                                                                      | Proposed, decide in 3.1                                |
@@ -403,6 +403,7 @@ One line per session, newest first: what was done, where it stopped, what's next
 
 | Date       | Done                                                                                                                 | Next                    |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                           | 0.10 CI workflow        |
 | 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                              | 0.9 package skeletons   |
 | 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17) | 0.8 git hooks           |
 | 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                            | 0.5 `gh` login, K.1–K.6 |
