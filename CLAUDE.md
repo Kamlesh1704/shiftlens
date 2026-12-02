@@ -25,7 +25,7 @@ docs/
 
 Runtime folders (git-ignored except baselines): `.shiftlens/baselines/` (committed), `.shiftlens/current/`, `.shiftlens/diff/`, `report/`.
 
-Only `.claude/`, `CLAUDE.md` and `README.md` exist so far. The rest is created by the build plan.
+Only `.claude/`, `CLAUDE.md`, `README.md` and `docs/BUILD-PLAN.md` exist so far. The rest is created by the build plan.
 
 ## Branching
 
@@ -39,7 +39,7 @@ Format: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refac
 
 ## Build plan (read this first, every prompt)
 
-The step-by-step plan and our progress live in `docs/BUILD-PLAN.md` (not written yet).
+The step-by-step plan and our progress live in `docs/BUILD-PLAN.md`.
 
 - At the start of every prompt, read `docs/BUILD-PLAN.md` and check it against the repo (`git log`, `git status`, the code).
 - Begin your reply with one short line: the current phase, the last finished step, and the next step. Skip it only for trivial questions that have nothing to do with the build.
