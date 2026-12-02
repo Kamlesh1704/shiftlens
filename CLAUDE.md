@@ -25,7 +25,7 @@ docs/
 
 Runtime folders (git-ignored except baselines): `.shiftlens/baselines/` (committed), `.shiftlens/current/`, `.shiftlens/diff/`, `report/`.
 
-Only `.claude/`, `CLAUDE.md`, `README.md` and `docs/BUILD-PLAN.md` exist so far. The rest is created by the build plan.
+So far: root tooling, `.githooks/`, `docs/BUILD-PLAN.md`, and skeleton `packages/core` and `packages/cli`. The rest is created by the build plan.
 
 ## Branching
 
