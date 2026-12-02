@@ -48,16 +48,32 @@ Not in the MVP: a hosted dashboard, accounts, a database, other browsers, choosi
 - pnpm 12
 - Docker (for identical rendering locally and in CI)
 
+## Getting started (contributors)
+
+```bash
+nvm use            # Node 24, from .nvmrc
+pnpm install
+pnpm lint          # ESLint
+pnpm format:check  # Prettier
+pnpm typecheck     # tsc in every package
+pnpm build
+pnpm test
+```
+
 ## Repository layout (planned)
 
-| Path                | What it is                                          |
-| ------------------- | --------------------------------------------------- |
-| `packages/core`     | `@shiftlens/core`: config, capture, compare, report |
-| `packages/cli`      | `shiftlens`: the command line tool                  |
-| `packages/action`   | `@shiftlens/action`: the GitHub Action              |
-| `apps/demo-app`     | React demo app with regressions to switch on        |
-| `docs/BUILD-PLAN.md` | Step-by-step build plan and progress               |
+| Path                 | What it is                                          |
+| -------------------- | --------------------------------------------------- |
+| `packages/core`      | `@shiftlens/core`: config, capture, compare, report |
+| `packages/cli`       | `shiftlens`: the command line tool                  |
+| `packages/action`    | `@shiftlens/action`: the GitHub Action              |
+| `apps/demo-app`      | React demo app with regressions to switch on        |
+| `docs/BUILD-PLAN.md` | Step-by-step build plan and progress                |
 
 ## Contributing workflow
 
 `main` is always stable. Work happens on short-lived `feat/*` branches merged by pull request. Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`type(scope): description`, scopes `core`, `cli`, `action`, `demo`, `repo`).
+
+## Licence
+
+[MIT](LICENSE)

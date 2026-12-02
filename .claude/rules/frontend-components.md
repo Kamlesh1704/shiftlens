@@ -28,17 +28,17 @@ A component that shows data, or does anything async, is not done until **every s
 
 ### The states to cover
 
-| State                  | What the user sees                                                                    | Notes                                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Idle / initial**     | What shows before anything is requested                                               | Often a prompt or call to action, never a blank box                                                                               |
-| **Loading**            | A skeleton shaped like the real content, or a spinner for short actions               | Reserve the final size so nothing jumps (no layout shift). Show only after ~150 ms to avoid flashes. `aria-busy` on the region    |
-| **Happy / success**    | The real content                                                                      | Includes realistic edge data: very long names, one item, hundreds of items                                                        |
-| **Empty**              | A clear message that there is nothing yet, why, and what to do next                   | "Empty because new" and "empty because filtered" are different messages. Filtered empty offers "clear filters"                   |
-| **Error**              | What went wrong in plain words, and a way out (Retry, Go back, help link)             | Never a raw stack trace or internal path. Keep any data that was already shown. Announce with `role="alert"`                      |
-| **Partial**            | Some items loaded and some failed                                                     | Show what worked, mark what failed, offer retry per item. Never let one failure blank the whole list                              |
-| **Disabled / read-only** | Controls that can't be used right now, and why                                      | Explain with a hint or tooltip; don't just grey it out                                                                            |
-| **Pending action**     | A button or form while its action is running                                          | Block double submit, show progress on the control, keep focus in place. Optimistic updates roll back on failure                   |
-| **Offline / slow**     | Where relevant: a slow or lost connection                                             | Timeouts end in the error state, never an endless spinner                                                                         |
+| State                    | What the user sees                                                        | Notes                                                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Idle / initial**       | What shows before anything is requested                                   | Often a prompt or call to action, never a blank box                                                                            |
+| **Loading**              | A skeleton shaped like the real content, or a spinner for short actions   | Reserve the final size so nothing jumps (no layout shift). Show only after ~150 ms to avoid flashes. `aria-busy` on the region |
+| **Happy / success**      | The real content                                                          | Includes realistic edge data: very long names, one item, hundreds of items                                                     |
+| **Empty**                | A clear message that there is nothing yet, why, and what to do next       | "Empty because new" and "empty because filtered" are different messages. Filtered empty offers "clear filters"                 |
+| **Error**                | What went wrong in plain words, and a way out (Retry, Go back, help link) | Never a raw stack trace or internal path. Keep any data that was already shown. Announce with `role="alert"`                   |
+| **Partial**              | Some items loaded and some failed                                         | Show what worked, mark what failed, offer retry per item. Never let one failure blank the whole list                           |
+| **Disabled / read-only** | Controls that can't be used right now, and why                            | Explain with a hint or tooltip; don't just grey it out                                                                         |
+| **Pending action**       | A button or form while its action is running                              | Block double submit, show progress on the control, keep focus in place. Optimistic updates roll back on failure                |
+| **Offline / slow**       | Where relevant: a slow or lost connection                                 | Timeouts end in the error state, never an endless spinner                                                                      |
 
 Interactive controls also cover **hover, focus-visible, active, selected** and **invalid** (forms: field-level errors next to the field, a summary at the top, focus moves to the first error).
 
