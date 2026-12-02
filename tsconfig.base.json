@@ -9,7 +9,6 @@
     "lib": ["ES2023"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "customConditions": ["@shiftlens/source"],
     "declaration": true,
     "sourceMap": true,
     "skipLibCheck": true,
