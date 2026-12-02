@@ -18,9 +18,9 @@ This is the single source of truth for **what we build, in what order, and how f
 
 ## Where we are
 
-**Current phase:** Phase 0 done. Phase 1 can start now (D19); the Phase K tasks (Kamlesh) run alongside
-**Last finished step:** 0.12 (Notion updated). Phase 0 is complete
-**Next step:** Phase 1, step 1.1 (demo app skeleton), while Kamlesh does the kickoff tasks K.1–K.6 🧑. K.2 (competitor research) feeds the talk and the extensions list; it no longer blocks anything
+**Current phase:** Phase 1A (demo app). The Phase K tasks (Kamlesh) run alongside
+**Last finished step:** 1.4 (demo app built; 1.5 waits only on component tests, which need Vitest and Testing Library approved 📦)
+**Next step:** approve the test packages and finish 1.5, then 1.6 (Playwright for the measurement). K.1–K.6 🧑 continue alongside
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -108,15 +108,15 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 
 ### 1A. Demo app skeleton
 
-- [ ] 1.1 📦 `apps/demo-app` with React + Vite + `@vitejs/plugin-react` (exact versions). Decide routing (D8): a tiny hand-written path switch is enough for 5 pages and avoids a dependency; React Router only if it earns its place. Branch `feat/demo-app-skeleton`
-- [ ] 1.2 Five pages that exercise the flaky areas on purpose, each with **deterministic data** (no `Date.now()`, no `Math.random()`, no network):
+- [x] 1.1 📦 (vite 8.4.0 and plugin-react 6.3.0: the newest releases were under the 1-day `minimumReleaseAge`; D8: hand-written router, no dependency) `apps/demo-app` with React + Vite + `@vitejs/plugin-react` (exact versions). Decide routing (D8): a tiny hand-written path switch is enough for 5 pages and avoids a dependency; React Router only if it earns its place. Branch `feat/demo-app-skeleton`
+- [x] 1.2 Five pages that exercise the flaky areas on purpose, each with **deterministic data** (no `Date.now()`, no `Math.random()`, no network):
   - `/` home: hero, web font, an image, a CSS transition on hover
   - `/pricing`: cards grid that reflows at tablet and mobile widths
   - `/checkout`: form with inputs (caret), a modal trigger, a "live" clock (ignore-region candidate)
   - `/profile`: avatar image, long text, a lazy-loaded image below the fold
   - `/dashboard`: a CSS animation (spinner or progress bar), a table, a sticky header
-- [ ] 1.3 Shared components (header, button, card, modal) built per the frontend rules, so a later one-line change ripples across pages, which is what the demo needs. Every data-driven component has its states (loading, empty, error, success) even though data is static: the talk will show them
-- [ ] 1.4 Light and dark theme via CSS variables and `prefers-color-scheme`, so theme regressions can be planted later
+- [x] 1.3 Shared components (header, button, card, modal) built per the frontend rules, so a later one-line change ripples across pages, which is what the demo needs. Every data-driven component has its states (loading, empty, error, success) even though data is static: the talk will show them
+- [x] 1.4 Light and dark theme via CSS variables and `prefers-color-scheme`, so theme regressions can be planted later
 - [ ] 1.5 Scripts: `pnpm --filter demo-app dev`, `build`, `preview` (fixed port, e.g. 4173). **Done when:** `pnpm --filter demo-app build && pnpm --filter demo-app preview` serves all five pages, and the app passes lint, typecheck and its component tests
 
 ### 1B. Measure the flakiness
@@ -362,7 +362,7 @@ If a checkpoint slips by more than 2 weeks, cut from the top of this list first:
 | D5      | Branching: `main` stable and protected; short-lived `type/short-name` branches merged by PR                                                                                                                                                                                                          | Decided (2026-12-02)                                   |
 | D6      | `jira-ticket` skill not copied: it names the company's Jira site and the repo is public                                                                                                                                                                                                              | Decided (2026-12-02)                                   |
 | D7      | v0.1 includes minimal `capture` and `compare` CLI commands, to match the PRD's v0.1 (page 7 put all CLI work in Phase 4)                                                                                                                                                                             | Decided (2026-12-02)                                   |
-| D8      | Demo app routing: hand-written path switch vs React Router                                                                                                                                                                                                                                           | Open, step 1.1                                         |
+| D8      | Demo app routing: hand-written path switch (chosen, 1.1) vs React Router                                                                                                                                                                                                                             | Decided: hand-written switch                           |
 | D9      | In CI, compare against the PR branch's committed baselines or the base branch's? PRD Flow B implies the PR's own (approve, push, comment updates)                                                                                                                                                    | Open, decide in 1.15, implement in 5.8                 |
 | D10     | HTML report: plain TS templates + small vanilla script, no React (React is for MVP+)                                                                                                                                                                                                                 | Proposed, confirm at 4.7                               |
 | D11     | Licence                                                                                                                                                                                                                                                                                              | Decided: MIT (2026-12-02)                              |
@@ -402,13 +402,14 @@ If a checkpoint slips by more than 2 weeks, cut from the top of this list first:
 
 One line per session, newest first: what was done, where it stopped, what's next. This is the cure for "the first 15 minutes go to remembering where I was".
 
-| Date       | Done                                                                                                                                 | Next                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| 2026-12-02 | K.2 scratch app built (`~/development/shiftlens-k2-scratch`); decided to build regardless of competitors, K.2 becomes research (D19) | Phase 1, step 1.1; K.1–K.6 alongside |
-| 2026-12-02 | PR #6 merged; 0.12 Notion pages updated; Phase 0 done                                                                                | K.1–K.6 (Kamlesh), then Phase 1      |
-| 2026-12-02 | PR #5 merged; 0.11 branch protection on, direct push to `main` rejected                                                              | 0.12 Notion updates                  |
-| 2026-12-02 | PR #4 merged; 0.10 CI workflow, first `check` run green in 17 s                                                                      | 0.11 branch protection               |
-| 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                                           | 0.10 CI workflow                     |
-| 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                                              | 0.9 package skeletons                |
-| 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17)                 | 0.8 git hooks                        |
-| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                                            | 0.5 `gh` login, K.1–K.6              |
+| Date       | Done                                                                                                                                                       | Next                                         |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| 2026-12-02 | Demo app built (1.1–1.4): 5 pages, shared UI, themes, `?state=` previews; smoke-tested in Chromium. No web font; component tests wait for package approval | Approve Vitest + Testing Library, finish 1.5 |
+| 2026-12-02 | K.2 scratch app built (`~/development/shiftlens-k2-scratch`); decided to build regardless of competitors, K.2 becomes research (D19)                       | Phase 1, step 1.1; K.1–K.6 alongside         |
+| 2026-12-02 | PR #6 merged; 0.12 Notion pages updated; Phase 0 done                                                                                                      | K.1–K.6 (Kamlesh), then Phase 1              |
+| 2026-12-02 | PR #5 merged; 0.11 branch protection on, direct push to `main` rejected                                                                                    | 0.12 Notion updates                          |
+| 2026-12-02 | PR #4 merged; 0.10 CI workflow, first `check` run green in 17 s                                                                                            | 0.11 branch protection                       |
+| 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                                                                 | 0.10 CI workflow                             |
+| 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                                                                    | 0.9 package skeletons                        |
+| 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17)                                       | 0.8 git hooks                                |
+| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                                                                  | 0.5 `gh` login, K.1–K.6                      |
