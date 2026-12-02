@@ -19,8 +19,8 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 0, Foundations
-**Last finished step:** 0.7 (root tooling: lint, format and typecheck pass)
-**Next step:** 0.8 (git hooks), and in parallel the kickoff tasks K.1–K.6 🧑
+**Last finished step:** 0.8 (commit-message hook)
+**Next step:** 0.9 (package skeletons), and in parallel the kickoff tasks K.1–K.6 🧑
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -86,7 +86,7 @@ Goal: a clean repo where every change is checked automatically, set up the same 
   - `eslint.config.js`, `.prettierrc.json`, `.prettierignore`; ignore `.shiftlens/`, `report/`. No `.editorconfig`: Prettier owns formatting
   - TypeScript 6.0.3 (pinned, D2), typescript-eslint 8.74.0, ESLint 10.16.0, Prettier 3.10.1. Vitest 5.1.2 comes with the packages in 0.9
   - **Done when:** `pnpm install` works with a committed `pnpm-lock.yaml`, and `pnpm lint`, `pnpm format:check`, `pnpm typecheck` pass on the empty repo
-- [ ] 0.8 Commit-message hook only, no dependencies (branch `chore/repo-hooks`, D17): a small Node script `.githooks/commit-msg` that checks `type(scope): subject` (types `feat fix docs test refactor chore build ci perf revert style`, scopes `core`, `cli`, `action`, `demo`, `repo` or none, lowercase subject, ≤ 72 chars, no trailing period; merge and revert messages allowed), enabled by a root `prepare` script `git config core.hooksPath .githooks`. No pre-commit or pre-push hooks: CI is the gate and Claude's format hook formats edits. **Done when:** `update stuff` is rejected with a message showing the expected format, and `chore(repo): add hooks` passes
+- [x] 0.8 Commit-message hook only, no dependencies (branch `chore/repo-hooks`, D17): the rule is a pure function in `.githooks/commit-message.mjs` (types `feat fix docs test refactor chore build ci perf revert style`, scopes `core`, `cli`, `action`, `demo`, `repo`, `deps` or none, lowercase subject, no trailing full stop, first line ≤ 72 chars, blank line before the body; merge, revert, fixup and squash messages allowed). `.githooks/commit-msg` is a shell wrapper that runs it. Enabled by a root `prepare` script (`git config core.hooksPath .githooks`), which pnpm runs on a real install such as a fresh clone. Tested with Node's built-in runner (`pnpm test:hooks`, part of `pnpm test`). No pre-commit or pre-push hooks: CI is the gate. **Done when:** `update stuff` is rejected with a message showing the expected format, and `chore(repo): add hooks` passes
 - [ ] 0.9 Package skeletons (branch `chore/repo-packages`), each mirroring Breakmap's package layout (`package.json` with `exports`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts`, `src/index.ts`, one placeholder test):
   - `packages/core` → `@shiftlens/core`
   - `packages/cli` → `shiftlens` (depends on core via `workspace:*`, `bin: shiftlens`)
@@ -403,5 +403,6 @@ One line per session, newest first: what was done, where it stopped, what's next
 
 | Date       | Done                                                                                                                 | Next                    |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                              | 0.9 package skeletons   |
 | 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17) | 0.8 git hooks           |
 | 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                            | 0.5 `gh` login, K.1–K.6 |

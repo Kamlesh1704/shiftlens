@@ -35,7 +35,9 @@ Only `.claude/`, `CLAUDE.md`, `README.md` and `docs/BUILD-PLAN.md` exist so far.
 
 ## Conventional commits
 
-Format: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`. Scopes: `core`, `cli`, `action`, `demo`, `repo`. Example: `feat(core): mask ignore regions before capture`.
+Format: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore` (also `build`, `ci`, `perf`, `revert`, `style`). Scopes: `core`, `cli`, `action`, `demo`, `repo`, and `deps` for dependency changes. Example: `feat(core): mask ignore regions before capture`.
+
+The commit-msg hook in `.githooks/` enforces this (enabled by `pnpm install`). If it rejects a message, fix the message; never bypass it with `--no-verify`.
 
 ## Build plan (read this first, every prompt)
 

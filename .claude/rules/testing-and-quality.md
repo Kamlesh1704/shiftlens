@@ -22,7 +22,7 @@
 
 ## Git
 
-- Conventional commits: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`. Scopes: `core`, `cli`, `action`, `demo`, `repo`.
+- Conventional commits: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`. Scopes: `core`, `cli`, `action`, `demo`, `repo`, `deps`. Enforced by `.githooks/commit-msg`.
 - Subject in imperative mood, lowercase, under 72 characters, no trailing period.
 - One logical change per commit. Commit finished, verified work directly (standing preference); ask before adding dependencies.
 - Never commit secrets, `.env*`, build output, or large generated files. Never force-push, rewrite shared history, or skip hooks (`--no-verify`) unless explicitly told to.

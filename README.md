@@ -52,7 +52,7 @@ Not in the MVP: a hosted dashboard, accounts, a database, other browsers, choosi
 
 ```bash
 nvm use            # Node 24, from .nvmrc
-pnpm install
+pnpm install       # also turns on the commit-message hook in .githooks/
 pnpm lint          # ESLint
 pnpm format:check  # Prettier
 pnpm typecheck     # tsc in every package
@@ -72,7 +72,7 @@ pnpm test
 
 ## Contributing workflow
 
-`main` is always stable. Work happens on short-lived `feat/*` branches merged by pull request. Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`type(scope): description`, scopes `core`, `cli`, `action`, `demo`, `repo`).
+`main` is always stable. Work happens on short-lived `feat/*` branches merged by pull request. Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`type(scope): description`, scopes `core`, `cli`, `action`, `demo`, `repo`, `deps`), checked by the commit-msg hook in `.githooks/`.
 
 ## Licence
 
