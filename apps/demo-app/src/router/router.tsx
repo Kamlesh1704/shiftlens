@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType } from 'react';
+import { lazy, Suspense, type ReactElement } from 'react';
 import { ErrorBoundary } from '../components/ui/error-boundary/index.ts';
 import { Skeleton } from '../components/ui/skeleton/index.ts';
 import { NotFoundPage } from '../features/not-found/not-found-page.tsx';
@@ -21,12 +21,12 @@ const DashboardPage = lazy(() =>
 );
 
 // A Map, not an object: a path like "/__proto__" must never resolve to anything.
-const ROUTES: ReadonlyMap<string, ComponentType> = new Map<string, ComponentType>([
-  ['/', HomePage],
-  ['/pricing', PricingPage],
-  ['/checkout', CheckoutPage],
-  ['/profile', ProfilePage],
-  ['/dashboard', DashboardPage],
+const ROUTES: ReadonlyMap<string, ReactElement> = new Map<string, ReactElement>([
+  ['/', <HomePage />],
+  ['/pricing', <PricingPage />],
+  ['/checkout', <CheckoutPage />],
+  ['/profile', <ProfilePage />],
+  ['/dashboard', <DashboardPage />],
 ]);
 
 function normalise(pathname: string): string {
@@ -36,7 +36,7 @@ function normalise(pathname: string): string {
 /** Picks the page for the current path. Each page loads on demand inside its own error boundary. */
 export function Router() {
   const { pathname } = useLocation();
-  const Page = ROUTES.get(normalise(pathname)) ?? NotFoundPage;
+  const page = ROUTES.get(normalise(pathname)) ?? <NotFoundPage />;
   return (
     <ErrorBoundary key={pathname}>
       <Suspense
@@ -46,7 +46,7 @@ export function Router() {
           </div>
         }
       >
-        <Page />
+        {page}
       </Suspense>
     </ErrorBoundary>
   );

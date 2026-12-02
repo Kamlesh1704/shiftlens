@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 // Fixed ports so ShiftLens config files can point at a known baseUrl.
 const DEV_PORT = 5173;
@@ -13,5 +13,10 @@ export default defineConfig({
     // Serve images as real files, never inlined as data URIs: the demo must exercise
     // image loading and lazy loading the way a real app does.
     assetsInlineLimit: 0,
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });
