@@ -1,0 +1,8 @@
+/* Fixed width and tabular digits: a changing digit must never change the box, or a mask would drift. */
+.clock {
+  display: inline-block;
+  width: 11ch;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-label="Decorative banner">
+  <rect width="960" height="320" fill="#b54708"/>
+  <path d="M0 240 C200 140 360 300 560 200 S860 120 960 200 V320 H0Z" fill="#fec84b"/>
+  <circle cx="780" cy="80" r="46" fill="#fef0c7"/>
+</svg>

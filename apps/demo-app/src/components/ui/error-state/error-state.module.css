@@ -1,0 +1,19 @@
+.error {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-lg);
+}
+
+.error h3 {
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.error p {
+  margin: 0;
+  color: var(--color-text-muted);
+}

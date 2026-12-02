@@ -9,7 +9,7 @@ export default tseslint.config(
   },
   js.configs.recommended,
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
@@ -20,6 +20,10 @@ export default tseslint.config(
   },
   {
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['apps/**/*.{ts,tsx}'],
+    languageOptions: { globals: globals.browser },
   },
   prettier,
 );

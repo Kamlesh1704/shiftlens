@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+.header h1,
+.header p {
+  margin: 0;
+}
+
+.banner {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  /* Keeps the box's shape before the image arrives, so the page does not jump. */
+  aspect-ratio: 960 / 320;
+  margin-top: var(--space-4);
+}
+
+/* Pushes the lazy image below the first screen at every viewport. */
+section + section {
+  margin-top: 60vh;
+}
+
+p {
+  overflow-wrap: anywhere;
+}

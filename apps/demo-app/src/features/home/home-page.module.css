@@ -1,0 +1,43 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-8);
+  align-items: center;
+  margin-bottom: var(--space-12);
+}
+
+.headline {
+  font-size: 2.5rem;
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The hover transition is a deliberate screenshot hazard. */
+.hoverCard {
+  height: 100%;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.hoverCard:hover {
+  transform: translateY(-4px);
+}
