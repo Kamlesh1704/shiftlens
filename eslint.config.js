@@ -5,14 +5,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: [
-      '**/dist/**',
-      '**/coverage/**',
-      '**/node_modules/**',
-      '.claude/skills/**',
-      '.shiftlens/**',
-      'report/**',
-    ],
+    ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**', '.shiftlens/**', 'report/**'],
   },
   js.configs.recommended,
   {

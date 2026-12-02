@@ -10,17 +10,17 @@ Ship the work in this checkout as a pull request. Extra instructions from the us
 
 Fixed facts for this repo:
 
-| What               | Value                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| Repo               | the `origin` remote (find it with `gh repo view --json nameWithOwner`)                  |
-| Default base       | `main`                                                                                  |
-| Protected branches | `main` - never commit or push to it                                                     |
-| Assignee           | `@me` (the signed-in `gh` user)                                                         |
-| Reviewer           | none, unless the user names one in `$ARGUMENTS` (`--reviewer <login>`)                  |
-| Issue links        | optional. Use a GitHub issue (`#12`) or a Notion link only if the user gives one        |
-| Branch name format | `<type>/short-kebab-description`, e.g. `feat/core-config-loader`                          |
-| PR title format    | `type(scope): subject`, the same as the main commit                                     |
-| Commit scopes      | `core`, `cli`, `action`, `demo`, `repo` (see CLAUDE.md)                                 |
+| What               | Value                                                                            |
+| ------------------ | -------------------------------------------------------------------------------- |
+| Repo               | the `origin` remote (find it with `gh repo view --json nameWithOwner`)           |
+| Default base       | `main`                                                                           |
+| Protected branches | `main` - never commit or push to it                                              |
+| Assignee           | `@me` (the signed-in `gh` user)                                                  |
+| Reviewer           | none, unless the user names one in `$ARGUMENTS` (`--reviewer <login>`)           |
+| Issue links        | optional. Use a GitHub issue (`#12`) or a Notion link only if the user gives one |
+| Branch name format | `<type>/short-kebab-description`, e.g. `feat/core-config-loader`                 |
+| PR title format    | `type(scope): subject`, the same as the main commit                              |
+| Commit scopes      | `core`, `cli`, `action`, `demo`, `repo` (see CLAUDE.md)                          |
 
 Work through the steps in order. Stop and ask the user (one clear question) whenever a step says so. Never guess on branch or base choice when the evidence is mixed.
 
