@@ -18,9 +18,9 @@ This is the single source of truth for **what we build, in what order, and how f
 
 ## Where we are
 
-**Current phase:** Phase 0, Foundations
-**Last finished step:** 0.11 (branch protection on `main`)
-**Next step:** 0.12 (bring Notion in line with the repo), and in parallel the kickoff tasks K.1–K.6 🧑
+**Current phase:** Phase 0 done. Phase K (kickoff, Kamlesh) is next; Phase 1 starts after K.2 says go
+**Last finished step:** 0.12 (Notion updated). Phase 0 is complete
+**Next step:** the kickoff tasks K.1–K.6 🧑, with K.2 (competitor check) as the gate. Then Phase 1, step 1.1 (demo app skeleton)
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -95,8 +95,8 @@ Goal: a clean repo where every change is checked automatically, set up the same 
   - **Done when:** `pnpm typecheck` and `pnpm build` pass; the CLI typechecks with core unbuilt; a deep import (`@shiftlens/core/src/...`) fails
 - [x] 0.10 CI workflow `.github/workflows/ci.yml` (branch `chore/repo-ci`), job `check`: on `pull_request` and push to `main`; install with frozen lockfile, then lint, format check, typecheck, test, build; Node from `.nvmrc`, pnpm from `packageManager`; actions pinned to full commit SHAs (checkout v7.0.1, pnpm/action-setup v6.1.1, setup-node v7.2.0); `permissions: contents: read`; checkout with `persist-credentials: false`; older runs of the same branch cancelled. Breakmap's `HUSKY: 0` dropped (no Husky). **Done when:** the first PR shows a green `check` run (PR #5: passed in 17 s on Node 24.22.3)
 - [x] 0.11 🧑 Branch protection on `main` (set through the GitHub API as Kamlesh1704): PR required (0 approvals, solo project), `check` required and tied to GitHub Actions, branch must be up to date before merging, rules apply to admins too, no force push, no deletion. **Done when:** a direct `git push origin main` is rejected (it was: GH006, "Changes must be made through a pull request")
-- [ ] 0.12 Record D3 (Node 24 everywhere) in the Notion PRD compatibility row, and fix the two Notion mismatches noted in Decisions (D14). **Done when:** Notion and `package.json` agree
-- [ ] **Phase 0 done when:** CI is green on `main`, protection is on, and `pnpm install && pnpm build && pnpm test` works from a fresh clone
+- [x] 0.12 Record D3 (Node 24 everywhere) in the Notion PRD compatibility row, fix the two Notion mismatches (D14), and note the trimmed Breakmap copy (D16, D17, D18) on page 7. **Done when:** Notion and `package.json` agree (done 2026-12-02: PRD, Risk Register R14, the overview page and a note on page 7)
+- [x] **Phase 0 done when:** CI is green on `main`, protection is on, and `pnpm install && pnpm build && pnpm test` works from a fresh clone
 
 ---
 
@@ -401,11 +401,12 @@ If a checkpoint slips by more than 2 weeks, cut from the top of this list first:
 
 One line per session, newest first: what was done, where it stopped, what's next. This is the cure for "the first 15 minutes go to remembering where I was".
 
-| Date       | Done                                                                                                                 | Next                    |
-| ---------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 2026-12-02 | PR #5 merged; 0.11 branch protection on, direct push to `main` rejected                                              | 0.12 Notion updates     |
-| 2026-12-02 | PR #4 merged; 0.10 CI workflow, first `check` run green in 17 s                                                      | 0.11 branch protection  |
-| 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                           | 0.10 CI workflow        |
-| 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                              | 0.9 package skeletons   |
-| 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17) | 0.8 git hooks           |
-| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                            | 0.5 `gh` login, K.1–K.6 |
+| Date       | Done                                                                                                                 | Next                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| 2026-12-02 | PR #6 merged; 0.12 Notion pages updated; Phase 0 done                                                                | K.1–K.6 (Kamlesh), then Phase 1 |
+| 2026-12-02 | PR #5 merged; 0.11 branch protection on, direct push to `main` rejected                                              | 0.12 Notion updates             |
+| 2026-12-02 | PR #4 merged; 0.10 CI workflow, first `check` run green in 17 s                                                      | 0.11 branch protection          |
+| 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                           | 0.10 CI workflow                |
+| 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                              | 0.9 package skeletons           |
+| 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17) | 0.8 git hooks                   |
+| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                            | 0.5 `gh` login, K.1–K.6         |
