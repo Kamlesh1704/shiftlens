@@ -1,0 +1,22 @@
+{
+  "name": "@shiftlens/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ShiftLens core library: config, capture, compare, baselines and reporters.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "@shiftlens/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  }
+}
