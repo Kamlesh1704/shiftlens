@@ -12,6 +12,7 @@ First explain the plan briefly (parts, props, state ownership, a11y pattern). Th
 - `index.ts` exporting the compound component (`Object.assign(Root, { Item, ... })`)
 - Controlled and uncontrolled support, `asChild`/`as` where useful, ref forwarding, `className` merging
 - WAI-ARIA keyboard behaviour and focus management
-- Tests (Testing Library + axe): keyboard, controlled/uncontrolled, hostile-string rendering
+- Every state the component can be in (idle, loading, empty, error with retry, partial, disabled, success), per the "Every state, every time" rule
+- Tests (Testing Library + axe): each state, keyboard, controlled/uncontrolled, hostile-string rendering
 
 Do not add any dependency without asking first. Keep it domain-agnostic.
