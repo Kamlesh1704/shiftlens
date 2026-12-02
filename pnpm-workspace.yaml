@@ -1,0 +1,6 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+# Supply-chain guard: don't install a version published less than a day ago.
+minimumReleaseAge: 1440
+saveExact: true
