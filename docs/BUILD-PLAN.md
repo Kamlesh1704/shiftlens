@@ -19,25 +19,25 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 0, Foundations
-**Last finished step:** 0.4 (README written)
-**Next step:** 0.5 (GitHub CLI signed in as Kamlesh1704) 🧑, and in parallel the kickoff tasks K.1–K.6 🧑
+**Last finished step:** 0.7 (root tooling: lint, format and typecheck pass)
+**Next step:** 0.8 (git hooks), and in parallel the kickoff tasks K.1–K.6 🧑
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
 
 About 1 hour a day, 5 days a week, with longer weekend blocks for the hard parts. Estimates are from Roadmap page 8; solo work usually takes about 1.5× the estimate, so replace them with real numbers after Phase 2.
 
-| Phase | Goal                                      | Estimate  | Target week | Release |
-| ----- | ----------------------------------------- | --------- | ----------- | ------- |
-| K     | Kickoff tasks: discovery, competitor gate | 3–4 h     | Week 1      | -       |
-| 0     | Foundations: tooling, CI, protection      | 4–6 h     | Weeks 1–2   | -       |
-| 1     | Prove screenshots can be stable 🚦        | 8–12 h    | Weeks 2–4   | -       |
-| 2     | Shared types, errors, exit codes          | 2–3 h     | Week 5      | -       |
-| 3     | Core pipeline + minimal CLI               | 15–20 h   | Weeks 5–8   | v0.1    |
-| 4     | Full CLI, reports, approve                | 10–15 h   | Weeks 8–10  | v0.2    |
-| 5     | GitHub Action + PR comment + CI gate      | 6–10 h    | Weeks 11–12 | v0.3    |
-| 6     | Demo, trial, docs, talk                   | 6–8 h     | Weeks 13–14 | v0.4    |
-| 7     | MVP+: React review page (optional)        | 20–30 h   | After talk  | MVP+    |
+| Phase | Goal                                      | Estimate | Target week | Release |
+| ----- | ----------------------------------------- | -------- | ----------- | ------- |
+| K     | Kickoff tasks: discovery, competitor gate | 3–4 h    | Week 1      | -       |
+| 0     | Foundations: tooling, CI, protection      | 4–6 h    | Weeks 1–2   | -       |
+| 1     | Prove screenshots can be stable 🚦        | 8–12 h   | Weeks 2–4   | -       |
+| 2     | Shared types, errors, exit codes          | 2–3 h    | Week 5      | -       |
+| 3     | Core pipeline + minimal CLI               | 15–20 h  | Weeks 5–8   | v0.1    |
+| 4     | Full CLI, reports, approve                | 10–15 h  | Weeks 8–10  | v0.2    |
+| 5     | GitHub Action + PR comment + CI gate      | 6–10 h   | Weeks 11–12 | v0.3    |
+| 6     | Demo, trial, docs, talk                   | 6–8 h    | Weeks 13–14 | v0.4    |
+| 7     | MVP+: React review page (optional)        | 20–30 h  | After talk  | MVP+    |
 
 **Checkpoints** (Roadmap page 8). If one slips by more than 2 weeks, cut scope at that point using the scope-cut ladder below, not later.
 
@@ -77,9 +77,9 @@ Goal: a clean repo where every change is checked automatically, set up the same 
 
 ### To do
 
-- [ ] 0.5 🧑 Sign the GitHub CLI in to the personal account: `gh auth login` as Kamlesh1704 (keeps the work account; switch with `gh auth switch`). Needed for PRs, branch protection and checking CI. **Done when:** `gh auth status` lists Kamlesh1704 as active while working in this repo
-- [ ] 0.6 Decide the licence (D11). Recommendation: MIT, the usual choice for a small public dev tool. **Done when:** Kamlesh has chosen and `LICENSE` is committed (or the decision "no licence yet" is recorded)
-- [ ] 0.7 Root tooling, copied from Breakmap with exact versions (branch `chore/repo-tooling`):
+- [x] 0.5 🧑 Sign the GitHub CLI in to the personal account: `gh auth login` as Kamlesh1704 (keeps the work account; switch with `gh auth switch`). Needed for PRs, branch protection and checking CI. **Done when:** `gh auth status` lists Kamlesh1704 as active while working in this repo
+- [x] 0.6 Decide the licence (D11). Recommendation: MIT, the usual choice for a small public dev tool. **Done when:** Kamlesh has chosen and `LICENSE` is committed (or the decision "no licence yet" is recorded)
+- [x] 0.7 Root tooling, copied from Breakmap with exact versions (branch `chore/repo-tooling`):
   - `package.json` (private root, `packageManager: pnpm@12.23.0`, `engines.node: >=24`, scripts `build`, `test`, `lint`, `typecheck`, `format`, `format:check`)
   - `pnpm-workspace.yaml` with `packages/*` and `apps/*`, keeping Breakmap's minimum-release-age supply-chain setting
   - `.npmrc` (`save-exact=true`, without Breakmap's stray comment), `.nvmrc` (`24`)
@@ -136,17 +136,18 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 - [ ] 1.10 Repeat script `scripts/poc/repeat.ts`: capture N times (default 20) against an unchanged app and diff every run against run 1. Output a table: page × viewport × number of runs that differ, max changed-pixel ratio
 - [ ] 1.11 **Measurement matrix.** Run 20 captures for each row and record the false-diff count:
 
-  | # | Where                                   | Fixes on                          |
-  | - | --------------------------------------- | --------------------------------- |
-  | 1 | macOS, native Chromium                  | none                              |
-  | 2 | macOS, native Chromium                  | all                               |
-  | 3 | Docker (pinned Playwright image) on Mac | none                              |
-  | 4 | Docker on Mac                           | all                               |
-  | 5 | Docker on Mac                           | all minus one, for each fix       |
-  | 6 | GitHub Actions, same Docker image       | all                               |
-  | 7 | Mac Docker baseline vs CI capture       | all (cross-machine: the real use) |
+  | #   | Where                                   | Fixes on                          |
+  | --- | --------------------------------------- | --------------------------------- |
+  | 1   | macOS, native Chromium                  | none                              |
+  | 2   | macOS, native Chromium                  | all                               |
+  | 3   | Docker (pinned Playwright image) on Mac | none                              |
+  | 4   | Docker on Mac                           | all                               |
+  | 5   | Docker on Mac                           | all minus one, for each fix       |
+  | 6   | GitHub Actions, same Docker image       | all                               |
+  | 7   | Mac Docker baseline vs CI capture       | all (cross-machine: the real use) |
 
   Row 7 is the one that matters most: baselines made on the Mac in Docker must match CI captures.
+
 - [ ] 1.12 A CI workflow `.github/workflows/poc-stability.yml`, `workflow_dispatch` only, running row 6 inside the pinned container and uploading the run table as an artifact
 - [ ] 1.13 Small diff benchmark for ADR-002: time pixelmatch on the largest full-page screenshot (expect the tall `/profile` mobile capture). If one compare takes over ~1 s, try `odiff` 📦 as the alternative and compare. **Done when:** the numbers are in the results doc and ADR-002 is Accepted or changed
 - [ ] 1.14 Write `docs/poc-results.md` (branch `docs/poc-results`): the matrix with real numbers, which fixes mattered and which didn't, anything still flaky and why, run times, the benchmark, and the recommendation. Report the real numbers even if they are bad
@@ -352,30 +353,30 @@ If a checkpoint slips by more than 2 weeks, cut from the top of this list first:
 
 ## Decisions and open questions
 
-| #   | Decision or question                                                                                                                  | Status                                                                  |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| D1  | Name ShiftLens: packages `@shiftlens/core`, `shiftlens` (CLI), `@shiftlens/action`                                                    | Decided (2026-11-30). Re-check in K.1                                   |
-| D2  | TypeScript pinned to 6.0.3 because typescript-eslint 8.74 supports only below 6.1 (from Breakmap)                                     | Decided. Revisit when typescript-eslint supports newer                  |
-| D3  | Node 24 (LTS) everywhere: `.nvmrc`, `engines`, CI. The local machine runs 26, so use `nvm use`                                         | Decided (page 7). Record in PRD (0.12)                                  |
-| D4  | Personal repo `Kamlesh1704/shiftlens` over SSH alias `github-personal`; work repos keep `kamlesh-sp18`                                 | Decided                                                                 |
-| D5  | Branching: `main` stable and protected; short-lived `type/short-name` branches merged by PR                                           | Decided (2026-12-02)                                                    |
-| D6  | `jira-ticket` skill not copied: it names the company's Jira site and the repo is public                                               | Decided (2026-12-02)                                                    |
-| D7  | v0.1 includes minimal `capture` and `compare` CLI commands, to match the PRD's v0.1 (page 7 put all CLI work in Phase 4)              | Decided (2026-12-02)                                                    |
-| D8  | Demo app routing: hand-written path switch vs React Router                                                                            | Open, step 1.1                                                          |
-| D9  | In CI, compare against the PR branch's committed baselines or the base branch's? PRD Flow B implies the PR's own (approve, push, comment updates) | Open, decide in 1.15, implement in 5.8                       |
-| D10 | HTML report: plain TS templates + small vanilla script, no React (React is for MVP+)                                                  | Proposed, confirm at 4.7                                                |
-| D11 | Licence (MIT recommended)                                                                                                             | Open, step 0.6                                                          |
-| D12 | Add a `failed` status to `CompareStatus` for pages that errored, so a tool error can never look like `unchanged` (TDD 7 needs it; TDD 5 lacks it) | Proposed, confirm at 2.1                                   |
-| D13 | Action shape: composite + CLI in container (recommended) vs JavaScript action                                                         | Open, step 5.1                                                          |
-| D14 | Notion mismatches to fix: risk R14 and the overview say "cut scope to Phase 3 (capture, diff, PR comment)" but the PR comment is Phase 5 here; PRD says Node "per the Breakmap decision" but page 7 chose Node 24 | Open, fix in 0.12 |
-| D15 | How planted regressions are switched on (build-time env variable proposed)                                                            | Open, step 6.1                                                          |
-| ADR-002 | pixelmatch + pngjs for the diff                                                                                                   | Proposed, benchmark in 1.13                                             |
-| ADR-005 | Baselines committed to git under `.shiftlens/baselines`                                                                           | Proposed, decide in 1.15                                                |
-| ADR-007 | JSON config; validation library (zod vs hand-written)                                                                             | Proposed, decide in 3.1                                                 |
-| Q1  | Does Argos or Playwright alone already cover the MVP?                                                                                 | Open, K.2                                                               |
-| Q3  | Should CI fail on changes or only report, for the trial?                                                                              | Open, ask the lead (K.5)                                                |
-| Q4  | Which team project, if any, can be used for a trial?                                                                                  | Open, ask the lead (K.5)                                                |
-| Q5  | When is the brown bag?                                                                                                                | Open, ask the lead (K.5)                                                |
+| #       | Decision or question                                                                                                                                                                                              | Status                                                 |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| D1      | Name ShiftLens: packages `@shiftlens/core`, `shiftlens` (CLI), `@shiftlens/action`                                                                                                                                | Decided (2026-11-30). Re-check in K.1                  |
+| D2      | TypeScript pinned to 6.0.3 because typescript-eslint 8.74 supports only below 6.1 (from Breakmap)                                                                                                                 | Decided. Revisit when typescript-eslint supports newer |
+| D3      | Node 24 (LTS) everywhere: `.nvmrc`, `engines`, CI. The local machine runs 26, so use `nvm use`                                                                                                                    | Decided (page 7). Record in PRD (0.12)                 |
+| D4      | Personal repo `Kamlesh1704/shiftlens` over SSH alias `github-personal`; work repos keep `kamlesh-sp18`                                                                                                            | Decided                                                |
+| D5      | Branching: `main` stable and protected; short-lived `type/short-name` branches merged by PR                                                                                                                       | Decided (2026-12-02)                                   |
+| D6      | `jira-ticket` skill not copied: it names the company's Jira site and the repo is public                                                                                                                           | Decided (2026-12-02)                                   |
+| D7      | v0.1 includes minimal `capture` and `compare` CLI commands, to match the PRD's v0.1 (page 7 put all CLI work in Phase 4)                                                                                          | Decided (2026-12-02)                                   |
+| D8      | Demo app routing: hand-written path switch vs React Router                                                                                                                                                        | Open, step 1.1                                         |
+| D9      | In CI, compare against the PR branch's committed baselines or the base branch's? PRD Flow B implies the PR's own (approve, push, comment updates)                                                                 | Open, decide in 1.15, implement in 5.8                 |
+| D10     | HTML report: plain TS templates + small vanilla script, no React (React is for MVP+)                                                                                                                              | Proposed, confirm at 4.7                               |
+| D11     | Licence                                                                                                                                                                                                           | Decided: MIT (2026-12-02)                              |
+| D12     | Add a `failed` status to `CompareStatus` for pages that errored, so a tool error can never look like `unchanged` (TDD 7 needs it; TDD 5 lacks it)                                                                 | Proposed, confirm at 2.1                               |
+| D13     | Action shape: composite + CLI in container (recommended) vs JavaScript action                                                                                                                                     | Open, step 5.1                                         |
+| D14     | Notion mismatches to fix: risk R14 and the overview say "cut scope to Phase 3 (capture, diff, PR comment)" but the PR comment is Phase 5 here; PRD says Node "per the Breakmap decision" but page 7 chose Node 24 | Open, fix in 0.12                                      |
+| D15     | How planted regressions are switched on (build-time env variable proposed)                                                                                                                                        | Open, step 6.1                                         |
+| ADR-002 | pixelmatch + pngjs for the diff                                                                                                                                                                                   | Proposed, benchmark in 1.13                            |
+| ADR-005 | Baselines committed to git under `.shiftlens/baselines`                                                                                                                                                           | Proposed, decide in 1.15                               |
+| ADR-007 | JSON config; validation library (zod vs hand-written)                                                                                                                                                             | Proposed, decide in 3.1                                |
+| Q1      | Does Argos or Playwright alone already cover the MVP?                                                                                                                                                             | Open, K.2                                              |
+| Q3      | Should CI fail on changes or only report, for the trial?                                                                                                                                                          | Open, ask the lead (K.5)                               |
+| Q4      | Which team project, if any, can be used for a trial?                                                                                                                                                              | Open, ask the lead (K.5)                               |
+| Q5      | When is the brown bag?                                                                                                                                                                                            | Open, ask the lead (K.5)                               |
 
 ---
 
@@ -397,6 +398,7 @@ If a checkpoint slips by more than 2 weeks, cut from the top of this list first:
 
 One line per session, newest first: what was done, where it stopped, what's next. This is the cure for "the first 15 minutes go to remembering where I was".
 
-| Date       | Done                                                                                    | Next                      |
-| ---------- | --------------------------------------------------------------------------------------- | ------------------------- |
-| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written | 0.5 `gh` login, K.1–K.6 |
+| Date       | Done                                                                                                                             | Next                    |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling (ESLint, Prettier, TypeScript 6.0.3, release-age guard) | 0.8 git hooks           |
+| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                                        | 0.5 `gh` login, K.1–K.6 |
