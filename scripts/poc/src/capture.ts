@@ -10,7 +10,7 @@ import {
   type ViewportSpec,
 } from './config.ts';
 import { runPool } from './run-pool.ts';
-import { contextOptionsFor, stabilisePage } from './stabilise.ts';
+import { contextOptionsFor, prepareContext, stabilisePage } from './stabilise.ts';
 import type { StabiliseFlags } from './stabilise-flags.ts';
 
 export interface CaptureOptions {
@@ -48,6 +48,7 @@ export async function captureRun(options: CaptureOptions): Promise<readonly Capt
         viewport: { width: viewport.width, height: viewport.height },
         ...contextOptionsFor(options.flags),
       });
+      await prepareContext(context, options.flags);
       await lockToOrigin(context, options.baseUrl.origin);
       await mkdir(path.join(options.outDir, viewport.name), { recursive: true });
       contexts.set(viewport.name, context);
