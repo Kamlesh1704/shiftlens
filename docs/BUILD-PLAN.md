@@ -19,9 +19,9 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 1A done; Phase 1B next. The Phase K tasks (Kamlesh) run alongside
-**Last finished step:** 1.9 (all eight flags built); 1.11 rows 1-5 measured
-**Next step:** 1.12 finish: merge the workflow, run it on GitHub for 1.11 row 6, then row 7 (rows 1-5 done). K.1–K.6 🧑 continue alongside
-**Last updated:** 2026-12-03
+**Last finished step:** 1.12 (and with it 1.11, the whole measurement matrix: rows 4, 6 and 7 all 0 false diffs)
+**Next step:** 1.13 the pixelmatch benchmark (ADR-002), then 1.14 results doc, 1.15 decisions 🧑. K.1–K.6 🧑 continue alongside
+**Last updated:** 2026-12-04
 
 ## Timeline at a glance
 
@@ -134,7 +134,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
   - `--hide-scrollbars`: CSS to hide scrollbars
   - `--mask`: mask the `/checkout` clock with a solid colour
 - [x] 1.10 Repeat script `scripts/poc/repeat.ts`: capture N times (default 20) against an unchanged app and diff every run against run 1. Output a table: page × viewport × number of runs that differ, max changed-pixel ratio
-- [ ] 1.11 **Measurement matrix.** Progress (20 runs per row, combinations that differ out of 15): row 1 Mac none = 6; row 2 Mac all = 0; row 3 Docker none = 6; row 4 Docker all = 0; row 5 all minus one: only removing `--no-animations` breaks (3, dashboard), removing any other single fix still gives 0 (freeze-clock and mask cover each other on checkout; the caret, fonts, images, env and scrollbar fixes are untested by this app on one machine). Rows 6 and 7 still to do (need 1.12): Run 20 captures for each row and record the false-diff count:
+- [x] 1.11 **Measurement matrix.** Done (20 runs per row, combinations that differ out of 15): row 1 Mac none = 6; row 2 Mac all = 0; row 3 Docker none = 6; row 4 Docker all = 0; row 5 all minus one: only removing `--no-animations` breaks (3, dashboard), any other single removal still 0 (freeze-clock and mask cover each other on checkout; the caret, fonts, images, env and scrollbar fixes are untested by this app); **row 6 GitHub Actions (x86_64, same image) all = 0**; **row 7 Mac Docker (arm64) run 1 vs CI run 1 = 0, pixel-identical** (each side is 20 identical runs, so this covers all pairs). Controls: Docker with no fixes vs CI = 6 differ (checkout, dashboard), so the comparison is not blind; **native Mac with all fixes vs CI = 15 of 15 differ (2-13% of pixels, three pages even change size), so baselines must come from the pinned container, never a native Mac**. Original plan text: Run 20 captures for each row and record the false-diff count:
 
   | #   | Where                                   | Fixes on                          |
   | --- | --------------------------------------- | --------------------------------- |
@@ -148,7 +148,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 
   Row 7 is the one that matters most: baselines made on the Mac in Docker must match CI captures.
 
-- [ ] 1.12 A CI workflow `.github/workflows/poc-stability.yml`, `workflow_dispatch` only, running row 6 inside the pinned container and uploading the run table as an artifact. Built and dry-run locally in the same image (0 of 15 differ over 3 runs); still to do: merge, then run it on GitHub (a dispatch workflow must be on `main` first) and read the artifact. It also uploads run 1's screenshots for row 7
+- [x] 1.12 A CI workflow `.github/workflows/poc-stability.yml`, `workflow_dispatch` only, running row 6 inside the pinned container and uploading the run table as an artifact. Done: workflow merged and run on GitHub (run 47186152207, success). Its first run failed on git's \"dubious ownership\" inside the container (my local dry run had masked it); fixed with a `safe.directory` step. It also uploads run 1's screenshots for row 7
 - [ ] 1.13 Small diff benchmark for ADR-002: time pixelmatch on the largest full-page screenshot (expect the tall `/profile` mobile capture). If one compare takes over ~1 s, try `odiff` 📦 as the alternative and compare. **Done when:** the numbers are in the results doc and ADR-002 is Accepted or changed
 - [ ] 1.14 Write `docs/poc-results.md` (branch `docs/poc-results`): the matrix with real numbers, which fixes mattered and which didn't, anything still flaky and why, run times, the benchmark, and the recommendation. Report the real numbers even if they are bad
 - [ ] 1.15 🧑 Decide ADR-005 (where baselines live) and the baseline-comparison question D9 using what Phase 1 showed. Update ADRs 002, 005 and 006 in Notion
@@ -407,6 +407,7 @@ One line per session, newest first: what was done, where it stopped, what's next
 | 2026-12-03 | 1.8 capture and 1.10 repeat scripts built and tested (21 `node:test` tests). First 5-run measurement with no fixes: checkout differs in 4/4 runs (clock), dashboard in 1-3/4 (spinner, progress bar). Finding: `load` fires before the lazy page renders, so a ready-selector wait is needed or every page looks falsely stable | Kamlesh tests 1.8/1.10; then 1.9     |
 | 2026-12-03 | 1.9 all eight stabilisation flags built (Claude wrote them at Kamlesh's request, rule waived for this step). 5-run measurement: no-animations fixes dashboard, freeze-clock/mask fix checkout, all on = 0 of 15 differ; the other five flags are no-ops here on one machine                                                     | Kamlesh tests; then 1.11             |
 | 2026-12-03 | 1.11 rows 1-5 measured (20 runs each, Mac native and Docker on Mac with the pinned image): none = 6 of 15 differ, all = 0, all minus one = 0 except minus no-animations (dashboard breaks). Rows 6 and 7 need the CI workflow (1.12)                                                                                            | 1.12                                 |
+| 2026-12-04 | 1.12 workflow run on GitHub (after fixing a git safe.directory failure) and 1.11 rows 6 and 7 measured: CI all = 0 of 15 differ in 20 runs; Mac Docker vs CI = pixel-identical. Controls: native Mac vs CI = 15 of 15 differ. Added `compare-dirs` to compare two capture folders                                               | 1.13                                 |
 | 2026-12-03 | PRs #10 and #11 merged (Actions outage over); 1.7 done: pixelmatch, pngjs pinned                                                                                                                                                                                                                                                | 1.8 capture script                   |
 | 2026-12-02 | 1.6 done: `scripts/poc` package, Playwright 1.65.2, Docker image pinned. GitHub Actions outage delayed PR #9                                                                                                                                                                                                                    | Merge PR #9, then 1.7                |
 | 2026-12-02 | Test packages approved and added (Vitest 5.1.2, Testing Library, user-event 14.6.13, jsdom, axe-core, react-hooks lint); 39 tests; 1.5 done                                                                                                                                                                                     | 1.6 Playwright (ask first)           |
