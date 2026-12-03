@@ -5,6 +5,7 @@ import type { CellResult } from './cell-result.ts';
 import { diffImages } from './compare-runs.ts';
 import { PAGES, VIEWPORTS } from './config.ts';
 import { decodePng } from './png-limits.ts';
+import type { StabiliseFlags } from './stabilise-flags.ts';
 
 export interface RepeatOptions {
   readonly baseUrl: URL;
@@ -12,6 +13,7 @@ export interface RepeatOptions {
   readonly runs: number;
   readonly concurrency: number;
   readonly threshold: number;
+  readonly flags: StabiliseFlags;
   /** Called after each capture so a long measurement shows progress. */
   readonly onRunDone?: (completed: number, total: number) => void;
 }
@@ -30,6 +32,7 @@ export async function repeatRuns(options: RepeatOptions): Promise<readonly CellR
       baseUrl: options.baseUrl,
       outDir: runDir(options.rootDir, index),
       concurrency: options.concurrency,
+      flags: options.flags,
     });
     options.onRunDone?.(index, options.runs);
   }
