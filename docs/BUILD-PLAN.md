@@ -19,9 +19,9 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 1A done; Phase 1B next. The Phase K tasks (Kamlesh) run alongside
-**Last finished step:** 1.10 (1.8 capture and 1.10 repeat scripts built). 1.9 in progress: plumbing, `--no-animations` and `--freeze-clock` done, 6 flags left 🔒
-**Next step:** 1.9 🔒 the remaining stabilisation flags (`--hide-caret`, `--wait-fonts`, `--wait-images`, `--fixed-env`, `--hide-scrollbars`, `--mask`), then 1.11 the measurement matrix. K.1–K.6 🧑 continue alongside
-**Last updated:** 2026-12-02
+**Last finished step:** 1.9 (all eight stabilisation flags built; all on = 0 of 15 differing)
+**Next step:** 1.11 the measurement matrix (20 runs per row; Docker needed from row 3). K.1–K.6 🧑 continue alongside
+**Last updated:** 2026-12-03
 
 ## Timeline at a glance
 
@@ -124,7 +124,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 - [x] 1.6 📦 Add `playwright` (the library, not `@playwright/test`) at an exact version, to a throwaway `scripts/poc/` folder (not to `core`). Pin the matching Docker image `mcr.microsoft.com/playwright:v<same-version>-<distro>` (ADR-006). Branch `chore/poc-stability`. Done: `@shiftlens/poc` workspace package, `playwright` 1.65.2, image `mcr.microsoft.com/playwright:v1.65.2-noble` (tag confirmed on the registry; pins documented in `scripts/poc/README.md`). Install waited for `playwright-core` to pass the 1-day release-age guard
 - [x] 1.7 📦 Add the diff library for the measurement: `pixelmatch` + `pngjs` (ADR-002, proposed). Pinned exact versions. Done: pixelmatch 8.0.0 (ISC, own types), pngjs 7.0.0 (MIT, no dependencies), `@types/pngjs` 6.0.5 (dev) in `scripts/poc`; no known advisories; `pnpm --filter @shiftlens/poc check-diff` proves a 1-pixel difference is counted as 1
 - [x] 1.8 Throwaway capture script `scripts/poc/capture.ts`: one browser, one context per viewport (desktop 1440×900, tablet 768×1024, mobile 375×812), full-page screenshots of the 5 pages into a run folder. Each fix below is a **flag** so its effect can be measured on its own
-- [ ] 1.9 Stabilisation fixes as switchable flags (TDD 4.3 table). Progress: `--no-animations` done (dashboard 1-4/4 differing runs -> 0/4 on all sizes) and `--freeze-clock` done (checkout 4/4 -> 0/4 on all sizes; each fix alone fixes only its own page). Claude wrote both at Kamlesh's request; 6 flags left:
+- [x] 1.9 Stabilisation fixes as switchable flags (TDD 4.3 table). Done: all eight flags built (Claude wrote them at Kamlesh's request). Measured with 5 runs: `--no-animations` fixes dashboard (1-4/4 -> 0/4), `--freeze-clock` or `--mask` each fix checkout (4/4 -> 0/4), all on = 0 of 15 combinations differ. `--hide-caret`, `--wait-fonts`, `--wait-images`, `--fixed-env`, `--hide-scrollbars` change nothing on this app on one machine; they matter for the cross-machine rows in 1.11:
   - `--no-animations`: inject CSS that zeroes animation and transition durations and delays; emulate `reducedMotion: 'reduce'`
   - `--hide-caret`: `caret-color: transparent`
   - `--wait-fonts`: await `document.fonts.ready`
@@ -405,6 +405,7 @@ One line per session, newest first: what was done, where it stopped, what's next
 | Date       | Done                                                                                                                                                                                                                                                                                                                            | Next                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | 2026-12-03 | 1.8 capture and 1.10 repeat scripts built and tested (21 `node:test` tests). First 5-run measurement with no fixes: checkout differs in 4/4 runs (clock), dashboard in 1-3/4 (spinner, progress bar). Finding: `load` fires before the lazy page renders, so a ready-selector wait is needed or every page looks falsely stable | Kamlesh tests 1.8/1.10; then 1.9     |
+| 2026-12-03 | 1.9 all eight stabilisation flags built (Claude wrote them at Kamlesh's request, rule waived for this step). 5-run measurement: no-animations fixes dashboard, freeze-clock/mask fix checkout, all on = 0 of 15 differ; the other five flags are no-ops here on one machine                                                     | Kamlesh tests; then 1.11             |
 | 2026-12-03 | PRs #10 and #11 merged (Actions outage over); 1.7 done: pixelmatch, pngjs pinned                                                                                                                                                                                                                                                | 1.8 capture script                   |
 | 2026-12-02 | 1.6 done: `scripts/poc` package, Playwright 1.65.2, Docker image pinned. GitHub Actions outage delayed PR #9                                                                                                                                                                                                                    | Merge PR #9, then 1.7                |
 | 2026-12-02 | Test packages approved and added (Vitest 5.1.2, Testing Library, user-event 14.6.13, jsdom, axe-core, react-hooks lint); 39 tests; 1.5 done                                                                                                                                                                                     | 1.6 Playwright (ask first)           |
