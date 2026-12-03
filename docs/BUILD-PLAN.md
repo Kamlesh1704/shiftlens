@@ -20,7 +20,7 @@ This is the single source of truth for **what we build, in what order, and how f
 
 **Current phase:** Phase 1A done; Phase 1B next. The Phase K tasks (Kamlesh) run alongside
 **Last finished step:** 1.9 (all eight flags built); 1.11 rows 1-5 measured
-**Next step:** 1.12 the CI workflow, which gives 1.11 rows 6 and 7 (rows 1-5 done). K.1–K.6 🧑 continue alongside
+**Next step:** 1.12 finish: merge the workflow, run it on GitHub for 1.11 row 6, then row 7 (rows 1-5 done). K.1–K.6 🧑 continue alongside
 **Last updated:** 2026-12-03
 
 ## Timeline at a glance
@@ -148,7 +148,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 
   Row 7 is the one that matters most: baselines made on the Mac in Docker must match CI captures.
 
-- [ ] 1.12 A CI workflow `.github/workflows/poc-stability.yml`, `workflow_dispatch` only, running row 6 inside the pinned container and uploading the run table as an artifact
+- [ ] 1.12 A CI workflow `.github/workflows/poc-stability.yml`, `workflow_dispatch` only, running row 6 inside the pinned container and uploading the run table as an artifact. Built and dry-run locally in the same image (0 of 15 differ over 3 runs); still to do: merge, then run it on GitHub (a dispatch workflow must be on `main` first) and read the artifact. It also uploads run 1's screenshots for row 7
 - [ ] 1.13 Small diff benchmark for ADR-002: time pixelmatch on the largest full-page screenshot (expect the tall `/profile` mobile capture). If one compare takes over ~1 s, try `odiff` 📦 as the alternative and compare. **Done when:** the numbers are in the results doc and ADR-002 is Accepted or changed
 - [ ] 1.14 Write `docs/poc-results.md` (branch `docs/poc-results`): the matrix with real numbers, which fixes mattered and which didn't, anything still flaky and why, run times, the benchmark, and the recommendation. Report the real numbers even if they are bad
 - [ ] 1.15 🧑 Decide ADR-005 (where baselines live) and the baseline-comparison question D9 using what Phase 1 showed. Update ADRs 002, 005 and 006 in Notion
