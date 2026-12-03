@@ -8,7 +8,10 @@
   "scripts": {
     "check-browser": "node src/check-browser.ts",
     "typecheck": "tsc --noEmit",
-    "check-diff": "node src/check-diff.ts"
+    "check-diff": "node src/check-diff.ts",
+    "capture": "node src/capture-cli.ts",
+    "repeat": "node src/repeat-cli.ts",
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "24.19.4",

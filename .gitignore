@@ -16,3 +16,6 @@ coverage
 .shiftlens/diff/
 report/
 .claude/settings.local.json
+
+# Phase 1 proof-of-concept screenshots
+scripts/poc/runs/

@@ -19,8 +19,8 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 1A done; Phase 1B next. The Phase K tasks (Kamlesh) run alongside
-**Last finished step:** 1.7 (pixelmatch 8.0.0 + pngjs 7.0.0 pinned in `scripts/poc`)
-**Next step:** 1.8 capture script (`scripts/poc/capture.ts`). K.1–K.6 🧑 continue alongside
+**Last finished step:** 1.10 (1.8 capture and 1.10 repeat scripts built; 1.9, the stabilisation flags, is skipped for now and is for Kamlesh to write 🔒)
+**Next step:** 1.9 🔒 the stabilisation flags (Kamlesh writes, Claude explains and reviews), then 1.11 the measurement matrix. K.1–K.6 🧑 continue alongside
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -123,7 +123,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 
 - [x] 1.6 📦 Add `playwright` (the library, not `@playwright/test`) at an exact version, to a throwaway `scripts/poc/` folder (not to `core`). Pin the matching Docker image `mcr.microsoft.com/playwright:v<same-version>-<distro>` (ADR-006). Branch `chore/poc-stability`. Done: `@shiftlens/poc` workspace package, `playwright` 1.65.2, image `mcr.microsoft.com/playwright:v1.65.2-noble` (tag confirmed on the registry; pins documented in `scripts/poc/README.md`). Install waited for `playwright-core` to pass the 1-day release-age guard
 - [x] 1.7 📦 Add the diff library for the measurement: `pixelmatch` + `pngjs` (ADR-002, proposed). Pinned exact versions. Done: pixelmatch 8.0.0 (ISC, own types), pngjs 7.0.0 (MIT, no dependencies), `@types/pngjs` 6.0.5 (dev) in `scripts/poc`; no known advisories; `pnpm --filter @shiftlens/poc check-diff` proves a 1-pixel difference is counted as 1
-- [ ] 1.8 Throwaway capture script `scripts/poc/capture.ts`: one browser, one context per viewport (desktop 1440×900, tablet 768×1024, mobile 375×812), full-page screenshots of the 5 pages into a run folder. Each fix below is a **flag** so its effect can be measured on its own
+- [x] 1.8 Throwaway capture script `scripts/poc/capture.ts`: one browser, one context per viewport (desktop 1440×900, tablet 768×1024, mobile 375×812), full-page screenshots of the 5 pages into a run folder. Each fix below is a **flag** so its effect can be measured on its own
 - [ ] 1.9 Stabilisation fixes as switchable flags (TDD 4.3 table):
   - `--no-animations`: inject CSS that zeroes animation and transition durations and delays; emulate `reducedMotion: 'reduce'`
   - `--hide-caret`: `caret-color: transparent`
@@ -133,7 +133,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
   - `--freeze-clock`: Playwright's clock API set to a fixed time
   - `--hide-scrollbars`: CSS to hide scrollbars
   - `--mask`: mask the `/checkout` clock with a solid colour
-- [ ] 1.10 Repeat script `scripts/poc/repeat.ts`: capture N times (default 20) against an unchanged app and diff every run against run 1. Output a table: page × viewport × number of runs that differ, max changed-pixel ratio
+- [x] 1.10 Repeat script `scripts/poc/repeat.ts`: capture N times (default 20) against an unchanged app and diff every run against run 1. Output a table: page × viewport × number of runs that differ, max changed-pixel ratio
 - [ ] 1.11 **Measurement matrix.** Run 20 captures for each row and record the false-diff count:
 
   | #   | Where                                   | Fixes on                          |
@@ -402,17 +402,18 @@ If a checkpoint slips by more than 2 weeks, cut from the top of this list first:
 
 One line per session, newest first: what was done, where it stopped, what's next. This is the cure for "the first 15 minutes go to remembering where I was".
 
-| Date       | Done                                                                                                                                        | Next                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| 2026-12-03 | PRs #10 and #11 merged (Actions outage over); 1.7 done: pixelmatch, pngjs pinned                                                            | 1.8 capture script                   |
-| 2026-12-02 | 1.6 done: `scripts/poc` package, Playwright 1.65.2, Docker image pinned. GitHub Actions outage delayed PR #9                                | Merge PR #9, then 1.7                |
-| 2026-12-02 | Test packages approved and added (Vitest 5.1.2, Testing Library, user-event 14.6.13, jsdom, axe-core, react-hooks lint); 39 tests; 1.5 done | 1.6 Playwright (ask first)           |
-| 2026-12-02 | Demo app built (1.1–1.4): 5 pages, shared UI, themes, `?state=` previews; smoke-tested in Chromium. No web font                             | Tests added next                     |
-| 2026-12-02 | K.2 scratch app built (`~/development/shiftlens-k2-scratch`); decided to build regardless of competitors, K.2 becomes research (D19)        | Phase 1, step 1.1; K.1–K.6 alongside |
-| 2026-12-02 | PR #6 merged; 0.12 Notion pages updated; Phase 0 done                                                                                       | K.1–K.6 (Kamlesh), then Phase 1      |
-| 2026-12-02 | PR #5 merged; 0.11 branch protection on, direct push to `main` rejected                                                                     | 0.12 Notion updates                  |
-| 2026-12-02 | PR #4 merged; 0.10 CI workflow, first `check` run green in 17 s                                                                             | 0.11 branch protection               |
-| 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                                                  | 0.10 CI workflow                     |
-| 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                                                     | 0.9 package skeletons                |
-| 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17)                        | 0.8 git hooks                        |
-| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                                                   | 0.5 `gh` login, K.1–K.6              |
+| Date       | Done                                                                                                                                                                                                                                                                                                                            | Next                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 2026-12-03 | 1.8 capture and 1.10 repeat scripts built and tested (21 `node:test` tests). First 5-run measurement with no fixes: checkout differs in 4/4 runs (clock), dashboard in 1-3/4 (spinner, progress bar). Finding: `load` fires before the lazy page renders, so a ready-selector wait is needed or every page looks falsely stable | Kamlesh tests 1.8/1.10; then 1.9     |
+| 2026-12-03 | PRs #10 and #11 merged (Actions outage over); 1.7 done: pixelmatch, pngjs pinned                                                                                                                                                                                                                                                | 1.8 capture script                   |
+| 2026-12-02 | 1.6 done: `scripts/poc` package, Playwright 1.65.2, Docker image pinned. GitHub Actions outage delayed PR #9                                                                                                                                                                                                                    | Merge PR #9, then 1.7                |
+| 2026-12-02 | Test packages approved and added (Vitest 5.1.2, Testing Library, user-event 14.6.13, jsdom, axe-core, react-hooks lint); 39 tests; 1.5 done                                                                                                                                                                                     | 1.6 Playwright (ask first)           |
+| 2026-12-02 | Demo app built (1.1–1.4): 5 pages, shared UI, themes, `?state=` previews; smoke-tested in Chromium. No web font                                                                                                                                                                                                                 | Tests added next                     |
+| 2026-12-02 | K.2 scratch app built (`~/development/shiftlens-k2-scratch`); decided to build regardless of competitors, K.2 becomes research (D19)                                                                                                                                                                                            | Phase 1, step 1.1; K.1–K.6 alongside |
+| 2026-12-02 | PR #6 merged; 0.12 Notion pages updated; Phase 0 done                                                                                                                                                                                                                                                                           | K.1–K.6 (Kamlesh), then Phase 1      |
+| 2026-12-02 | PR #5 merged; 0.11 branch protection on, direct push to `main` rejected                                                                                                                                                                                                                                                         | 0.12 Notion updates                  |
+| 2026-12-02 | PR #4 merged; 0.10 CI workflow, first `check` run green in 17 s                                                                                                                                                                                                                                                                 | 0.11 branch protection               |
+| 2026-12-02 | PR #3 merged; 0.9 core and cli skeletons (action and Vitest deferred, D18)                                                                                                                                                                                                                                                      | 0.10 CI workflow                     |
+| 2026-12-02 | PR #2 merged; 0.8 commit-msg hook (16 tests, checked with real commits)                                                                                                                                                                                                                                                         | 0.9 package skeletons                |
+| 2026-12-02 | 0.5 `gh` personal login; PR #1 merged; 0.6 MIT licence; 0.7 root tooling, trimmed to what ShiftLens needs (D16, D17)                                                                                                                                                                                                            | 0.8 git hooks                        |
+| 2026-12-02 | Repo created and pushed; `.claude` adapted; UI-states rule added; this build plan written                                                                                                                                                                                                                                       | 0.5 `gh` login, K.1–K.6              |
