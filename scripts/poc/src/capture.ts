@@ -10,7 +10,12 @@ import {
   type ViewportSpec,
 } from './config.ts';
 import { runPool } from './run-pool.ts';
-import { contextOptionsFor, prepareContext, stabilisePage } from './stabilise.ts';
+import {
+  contextOptionsFor,
+  prepareContext,
+  screenshotOptionsFor,
+  stabilisePage,
+} from './stabilise.ts';
 import type { StabiliseFlags } from './stabilise-flags.ts';
 
 export interface CaptureOptions {
@@ -83,7 +88,7 @@ async function capturePage(
       .first()
       .waitFor({ state: 'visible', timeout: NAVIGATION_TIMEOUT_MS });
     await stabilisePage(page, flags);
-    await page.screenshot({ path: file, fullPage: true });
+    await page.screenshot({ path: file, fullPage: true, ...screenshotOptionsFor(page, flags) });
   } finally {
     await page.close();
   }
