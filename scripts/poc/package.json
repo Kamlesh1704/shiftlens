@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "check-diff": "node src/check-diff.ts",
     "capture": "node src/capture-cli.ts",
+    "compare-dirs": "node src/compare-dirs-cli.ts",
     "repeat": "node src/repeat-cli.ts",
     "test": "node --test \"src/**/*.test.ts\""
   },
