@@ -19,8 +19,8 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 1A done; Phase 1B next. The Phase K tasks (Kamlesh) run alongside
-**Last finished step:** 1.6 (Playwright 1.65.2 pinned in `scripts/poc`, image pinned)
-**Next step:** 1.7 📦 (`pixelmatch` + `pngjs`, ask first), then 1.8 capture script. K.1–K.6 🧑 continue alongside
+**Last finished step:** 1.7 (pixelmatch 8.0.0 + pngjs 7.0.0 pinned in `scripts/poc`)
+**Next step:** 1.8 capture script (`scripts/poc/capture.ts`). K.1–K.6 🧑 continue alongside
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -122,7 +122,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 ### 1B. Measure the flakiness
 
 - [x] 1.6 📦 Add `playwright` (the library, not `@playwright/test`) at an exact version, to a throwaway `scripts/poc/` folder (not to `core`). Pin the matching Docker image `mcr.microsoft.com/playwright:v<same-version>-<distro>` (ADR-006). Branch `chore/poc-stability`. Done: `@shiftlens/poc` workspace package, `playwright` 1.65.2, image `mcr.microsoft.com/playwright:v1.65.2-noble` (tag confirmed on the registry; pins documented in `scripts/poc/README.md`). Install waited for `playwright-core` to pass the 1-day release-age guard
-- [ ] 1.7 📦 Add the diff library for the measurement: `pixelmatch` + `pngjs` (ADR-002, proposed). Pinned exact versions
+- [x] 1.7 📦 Add the diff library for the measurement: `pixelmatch` + `pngjs` (ADR-002, proposed). Pinned exact versions. Done: pixelmatch 8.0.0 (ISC, own types), pngjs 7.0.0 (MIT, no dependencies), `@types/pngjs` 6.0.5 (dev) in `scripts/poc`; no known advisories; `pnpm --filter @shiftlens/poc check-diff` proves a 1-pixel difference is counted as 1
 - [ ] 1.8 Throwaway capture script `scripts/poc/capture.ts`: one browser, one context per viewport (desktop 1440×900, tablet 768×1024, mobile 375×812), full-page screenshots of the 5 pages into a run folder. Each fix below is a **flag** so its effect can be measured on its own
 - [ ] 1.9 Stabilisation fixes as switchable flags (TDD 4.3 table):
   - `--no-animations`: inject CSS that zeroes animation and transition durations and delays; emulate `reducedMotion: 'reduce'`
@@ -404,6 +404,7 @@ One line per session, newest first: what was done, where it stopped, what's next
 
 | Date       | Done                                                                                                                                        | Next                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 2026-12-03 | PRs #10 and #11 merged (Actions outage over); 1.7 done: pixelmatch, pngjs pinned                                                            | 1.8 capture script                   |
 | 2026-12-02 | 1.6 done: `scripts/poc` package, Playwright 1.65.2, Docker image pinned. GitHub Actions outage delayed PR #9                                | Merge PR #9, then 1.7                |
 | 2026-12-02 | Test packages approved and added (Vitest 5.1.2, Testing Library, user-event 14.6.13, jsdom, axe-core, react-hooks lint); 39 tests; 1.5 done | 1.6 Playwright (ask first)           |
 | 2026-12-02 | Demo app built (1.1–1.4): 5 pages, shared UI, themes, `?state=` previews; smoke-tested in Chromium. No web font                             | Tests added next                     |
