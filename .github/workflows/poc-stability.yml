@@ -40,6 +40,11 @@ jobs:
       # pnpm version comes from "packageManager" in package.json. Node comes from the image.
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
+      # The container runs as root but the checkout belongs to the runner user, so git refuses to work in
+      # it ("dubious ownership") and the root `prepare` script fails. Trust this one folder only.
+      - name: Trust the workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter demo-app build
 
