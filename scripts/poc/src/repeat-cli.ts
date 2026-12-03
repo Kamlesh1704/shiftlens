@@ -11,6 +11,7 @@ import {
 } from './config.ts';
 import { formatResultsTable } from './format-table.ts';
 import { repeatRuns } from './repeat.ts';
+import { activeFlagNames, parseStabiliseFlags, STABILISE_CLI_OPTIONS } from './stabilise-flags.ts';
 
 const { values } = parseArgs({
   options: {
@@ -19,6 +20,7 @@ const { values } = parseArgs({
     runs: { type: 'string', default: String(DEFAULT_RUNS) },
     concurrency: { type: 'string', default: String(DEFAULT_CONCURRENCY) },
     threshold: { type: 'string', default: '0' },
+    ...STABILISE_CLI_OPTIONS,
   },
   strict: true,
 });
@@ -29,16 +31,18 @@ const runs = parsePositiveInt('runs', values.runs, MAX_RUNS);
 if (runs < 2)
   throw new Error('--runs must be at least 2: there is nothing to compare with one run.');
 
+const flags = parseStabiliseFlags(values);
 const cells = await repeatRuns({
   baseUrl: parseBaseUrl(values['base-url']),
   rootDir,
   runs,
   concurrency: parsePositiveInt('concurrency', values.concurrency, MAX_CONCURRENCY),
   threshold: parseUnitInterval('threshold', values.threshold),
+  flags,
   onRunDone: (completed, total) => {
     process.stderr.write(`run ${String(completed)}/${String(total)} captured\n`);
   },
 });
 process.stdout.write(
-  `${formatResultsTable(cells)}\n\nFull data: ${path.join(rootDir, 'results.json')}\n`,
+  `Fixes on: ${activeFlagNames(flags).join(', ') || 'none'}\n\n${formatResultsTable(cells)}\n\nFull data: ${path.join(rootDir, 'results.json')}\n`,
 );
