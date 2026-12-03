@@ -19,8 +19,8 @@ This is the single source of truth for **what we build, in what order, and how f
 ## Where we are
 
 **Current phase:** Phase 1A done; Phase 1B next. The Phase K tasks (Kamlesh) run alongside
-**Last finished step:** 1.10 (1.8 capture and 1.10 repeat scripts built; 1.9, the stabilisation flags, is skipped for now and is for Kamlesh to write 🔒)
-**Next step:** 1.9 🔒 the stabilisation flags (Kamlesh writes, Claude explains and reviews), then 1.11 the measurement matrix. K.1–K.6 🧑 continue alongside
+**Last finished step:** 1.10 (1.8 capture and 1.10 repeat scripts built). 1.9 in progress: flag plumbing and `--no-animations` done, 7 flags left 🔒
+**Next step:** 1.9 🔒 the remaining stabilisation flags (`--freeze-clock`/`--mask` next, for checkout), then 1.11 the measurement matrix. K.1–K.6 🧑 continue alongside
 **Last updated:** 2026-12-02
 
 ## Timeline at a glance
@@ -124,7 +124,7 @@ Goal: answer the biggest risk (R3, TDD 4.3) **before** building anything real: c
 - [x] 1.6 📦 Add `playwright` (the library, not `@playwright/test`) at an exact version, to a throwaway `scripts/poc/` folder (not to `core`). Pin the matching Docker image `mcr.microsoft.com/playwright:v<same-version>-<distro>` (ADR-006). Branch `chore/poc-stability`. Done: `@shiftlens/poc` workspace package, `playwright` 1.65.2, image `mcr.microsoft.com/playwright:v1.65.2-noble` (tag confirmed on the registry; pins documented in `scripts/poc/README.md`). Install waited for `playwright-core` to pass the 1-day release-age guard
 - [x] 1.7 📦 Add the diff library for the measurement: `pixelmatch` + `pngjs` (ADR-002, proposed). Pinned exact versions. Done: pixelmatch 8.0.0 (ISC, own types), pngjs 7.0.0 (MIT, no dependencies), `@types/pngjs` 6.0.5 (dev) in `scripts/poc`; no known advisories; `pnpm --filter @shiftlens/poc check-diff` proves a 1-pixel difference is counted as 1
 - [x] 1.8 Throwaway capture script `scripts/poc/capture.ts`: one browser, one context per viewport (desktop 1440×900, tablet 768×1024, mobile 375×812), full-page screenshots of the 5 pages into a run folder. Each fix below is a **flag** so its effect can be measured on its own
-- [ ] 1.9 Stabilisation fixes as switchable flags (TDD 4.3 table):
+- [ ] 1.9 Stabilisation fixes as switchable flags (TDD 4.3 table). Progress: `--no-animations` done (dashboard 1-4/4 differing runs -> 0/4 on all sizes; Claude wrote it at Kamlesh's request); 7 flags left:
   - `--no-animations`: inject CSS that zeroes animation and transition durations and delays; emulate `reducedMotion: 'reduce'`
   - `--hide-caret`: `caret-color: transparent`
   - `--wait-fonts`: await `document.fonts.ready`
