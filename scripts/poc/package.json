@@ -1,0 +1,18 @@
+{
+  "name": "@shiftlens/poc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Throwaway Phase 1 proof of concept: measures false diffs. Not shipped; deleted or archived after docs/poc-results.md.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check-browser": "node src/check-browser.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}
