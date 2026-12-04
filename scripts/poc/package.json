@@ -11,6 +11,7 @@
     "check-diff": "node src/check-diff.ts",
     "capture": "node src/capture-cli.ts",
     "compare-dirs": "node src/compare-dirs-cli.ts",
+    "bench-diff": "node src/bench-diff.ts",
     "repeat": "node src/repeat-cli.ts",
     "test": "node --test \"src/**/*.test.ts\""
   },
